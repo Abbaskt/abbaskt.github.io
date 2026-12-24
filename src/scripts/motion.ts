@@ -12,6 +12,7 @@ if (!calm) {
   // Headings and images reveal once. Anything already on screen is left alone.
   for (const el of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
     if (el.getBoundingClientRect().top < innerHeight * 0.92) continue;
+    if (location.hash === `#${el.id}`) continue;
     gsap.set(el, { opacity: 0, y: 28 });
     ScrollTrigger.create({
       trigger: el,
@@ -53,3 +54,21 @@ if (!calm && fine) {
     });
   }
 }
+
+// The strip behind the back button only appears once the page has scrolled under it.
+const bar = document.querySelector<HTMLElement>('.backbar');
+if (bar) {
+  const mark = () => bar.classList.toggle('stuck', scrollY > bar.parentElement!.offsetTop);
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+}
+
+// Back button: if you came from the home page, return to the exact spot you left.
+// Otherwise the link itself takes you to this project on the home page.
+document.querySelector<HTMLAnchorElement>('[data-back]')?.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || location.hash || !document.referrer) return;
+  const from = new URL(document.referrer);
+  if (from.origin !== location.origin || from.pathname !== '/') return;
+  e.preventDefault();
+  history.back();
+});

@@ -26,9 +26,15 @@ const jsonLd = {
 };
 ---
 <Base title={`${data.title} | ${site.name}`} description={data.summary} jsonLd={jsonLd}>
+  <div class="backbar">
+    <a class="back" href={`/#${id}`} data-back>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      Back to all work
+    </a>
+  </div>
+
   <article>
     <header class="wrap study-head">
-      <p><a class="link strong" href="/#work">All work</a></p>
       <h1>{data.title}</h1>
       <p class="intro">{data.summary}</p>
       <p class="meta">

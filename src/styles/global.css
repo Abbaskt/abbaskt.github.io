@@ -192,8 +192,13 @@ tfoot td { border-top: 2px solid var(--ink); font-weight: 800; font-size: 18px; 
 .foot .link { margin-right: 18px; }
 
 /* Case study */
+.backbar { position: sticky; top: 0; z-index: 4; padding: 8px var(--gutter-r) 8px max(var(--gutter-l), (100% - 1200px) / 2); border-bottom: 1px solid transparent; }
+.backbar.stuck { background: var(--gray); border-bottom-color: var(--rule); }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px 0 16px; border-radius: 99px; background: var(--white); color: var(--violet-d); font-weight: 700; text-decoration: none; border: 2px solid var(--violet); box-shadow: 0 10px 24px -14px #2b1a6b99; }
+.back:hover { background: var(--violet); color: #fff; }
+html:has(.backbar) { scroll-padding-top: 76px; }
 .study-head { padding-top: 24px; }
-.study-head h1 { font-size: clamp(34px, 4.5vw + 16px, 80px); margin-top: 20px; }
+.study-head h1 { font-size: clamp(34px, 4.5vw + 16px, 80px); }
 .study-head .intro { margin-top: 18px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 24px; }
 .chip { background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 99px; }
@@ -236,8 +241,7 @@ figcaption { font-size: 15px; color: var(--soft); margin-top: 12px; }
 
 /* Page transition, and the project preview growing into its case study */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  @view-transition { navigation: auto; }
+  html:focus-within { scroll-behavior: smooth; }
   ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--ease); }
 }
 @media (prefers-reduced-motion: reduce) {

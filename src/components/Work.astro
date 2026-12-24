@@ -8,7 +8,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
   <h2 id="work-title" data-reveal>Selected work</h2>
   <ol class="cases">
     {work.map(({ id, data }, i) => (
-      <li class="case" data-reveal>
+      <li class="case" id={id} data-reveal>
         <div class="case-head">
           <p class="status">{data.status}</p>
           <h3 data-node><a href={`/work/${id}/`}>{data.title}</a></h3>
