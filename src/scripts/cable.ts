@@ -63,10 +63,10 @@ export function startCable(calm: boolean) {
   const curve = (a: Point, b: Point, c1: Point, c2: Point, intro = false) =>
     run(`M${a.x} ${a.y}C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}`, [a, c1, c2, b], intro);
 
-  const plug = (cx: number, cy: number, upright: boolean) => {
+  const plug = (cx: number, cy: number, upright: boolean, dark = false) => {
     const [w, h] = upright ? [14, 22] : [22, 14];
     const el = document.createElement('i');
-    el.className = 'plug';
+    el.className = dark ? 'plug on-dark' : 'plug';
     el.style.cssText = `width:${w}px;height:${h}px;transform:translate(${cx - w / 2}px,${cy - h / 2}px)`;
     host.append(el);
   };
@@ -88,11 +88,21 @@ export function startCable(calm: boolean) {
     const chat = page.querySelector<HTMLElement>('[data-to]');
     if (bill && chat) {
       const b = box(bill), c = box(chat);
-      const a = { x: b.x + (narrow ? 24 : 34), y: b.y + b.h + 8 };
-      const z = { x: c.x - 8, y: c.y + c.h * 0.55 };
-      curve(a, z, { x: a.x, y: z.y - 16 }, { x: a.x + 4, y: z.y }, true);
-      plug(a.x, a.y - 4, false);
-      plug(z.x + 1, z.y, true);
+      if (c.x >= b.x + b.w) {
+        // Phones: the two cards sit side by side, so the cable crosses between them.
+        const a = { x: b.x + b.w + 6, y: b.y + b.h * 0.3 };
+        const z = { x: c.x - 6, y: c.y + c.h * 0.6 };
+        const mid = (a.x + z.x) / 2;
+        curve(a, z, { x: mid, y: a.y }, { x: mid, y: z.y }, true);
+        plug(a.x - 2, a.y, true);
+        plug(z.x + 2, z.y, true);
+      } else {
+        const a = { x: b.x + (narrow ? 24 : 34), y: b.y + b.h + 8 };
+        const z = { x: c.x - 8, y: c.y + c.h * 0.55 };
+        curve(a, z, { x: a.x, y: z.y - 16 }, { x: a.x + 4, y: z.y }, true);
+        plug(a.x, a.y - 4, false);
+        plug(z.x + 1, z.y, true);
+      }
       at = { x: c.x + c.w - 56, y: c.y + c.h + 8 };
       plug(at.x, at.y - 4, false);
     }
@@ -138,7 +148,7 @@ export function startCable(calm: boolean) {
       const b = box(end);
       const z = { x: b.x - 8, y: b.y + b.h / 2 };
       curve(at, z, { x: at.x, y: z.y }, { x: at.x, y: z.y });
-      plug(z.x + 1, z.y, true);
+      plug(z.x + 1, z.y, true, !!end.closest('[data-dark]'));
     }
     draw();
   };

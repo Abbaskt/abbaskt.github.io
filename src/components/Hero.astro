@@ -1,10 +1,15 @@
 ---
 import WhatsAppButton from './WhatsAppButton.astro';
 import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import face from '../assets/abbas-face.webp';
 ---
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="who">{site.role}</p>
+    <p class="who">
+      <Image src={face} alt={site.name} widths={[120, 200]} sizes="60px" loading="eager" />
+      <span>{site.role}</span>
+    </p>
     <h1 id="hero-title">{site.headline}</h1>
     <p class="intro">{site.intro}</p>
     <div class="actions">
@@ -14,7 +19,7 @@ import { site } from '../data/site';
   </div>
   <div class="visual" role="img" aria-label="A sample sales invoice in TallyPrime is sent to the customer as a WhatsApp message with the PDF attached.">
     <div class="card bill" data-from>
-      <div class="tab"><span>TallyPrime</span><span>Sample invoice 104</span></div>
+      <div class="tab"><span>TallyPrime</span><span><span class="long">Sample invoice 104</span><span class="short">Invoice 104</span></span></div>
       <div class="parties"><div><span>From</span><b>Your business</b></div><div class="right"><span>Bill to</span><b>Example Builders</b></div></div>
       <table>
         <tbody>
@@ -27,10 +32,10 @@ import { site } from '../data/site';
       </table>
     </div>
     <div class="card chat" data-to>
-      <div class="tab"><span>WhatsApp</span><span>Example Builders</span></div>
+      <div class="tab"><span>WhatsApp</span><span class="long">Example Builders</span></div>
       <div class="bubble">
         <div class="pdf"><i>PDF</i>Invoice 104.pdf</div>
-        Dear Example Builders, here is your invoice 104 for <b>₹11,481.40</b>. Thank you for your business.
+        <span class="long">Dear Example Builders, here is your invoice 104 for <b>₹11,481.40</b>. Thank you for your business.</span>
         <div class="time">4:00 pm ✓✓</div>
       </div>
     </div>

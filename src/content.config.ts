@@ -16,6 +16,10 @@ const work = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       coverNote: z.string().optional(),
+      /* A close-up that stays readable when small. Used on the home page, and on phones. */
+      card: image().optional(),
+      /* true = large panel on the home page; otherwise a compact row. */
+      featured: z.boolean().default(false),
       problem: z.string(),
       built: z.string(),
       features: z.array(z.string()),

@@ -4,6 +4,7 @@ order: 6
 summary: Suggests which bills a receipt entered On Account in Tally was paying.
 status: For offices that enter receipts On Account
 cover: ../../assets/work/matcher.webp
+card: ../../assets/work/matcher-card.webp
 coverAlt: A list of sample receipts and the bills suggested for one of them.
 coverNote: Made-up data.
 problem: A customer pays one amount for several bills and it is entered On Account. Someone then has to work out by hand which bills it cleared.

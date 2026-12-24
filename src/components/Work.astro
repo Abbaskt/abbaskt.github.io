@@ -8,14 +8,14 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
   <h2 id="work-title" data-reveal>Selected work</h2>
   <ol class="cases">
     {work.map(({ id, data }, i) => (
-      <li class="case" id={id} data-reveal>
+      <li class:list={['case', { compact: !data.featured }]} id={id} data-reveal>
         <div class="case-head">
-          <p class="status">{data.status}</p>
+          <p class:list={['status', { live: data.status === 'In daily use' }]}>{data.status}</p>
           <h3 data-node><a href={`/work/${id}/`}>{data.title}</a></h3>
         </div>
-        <a class="preview" href={`/work/${id}/`} tabindex="-1" aria-hidden="true">
+        <a class:list={['preview', { closeup: data.card }]} href={`/work/${id}/`} tabindex="-1" aria-hidden="true">
           <span class="frame" style={`view-transition-name: cover-${id}`}>
-            <Image src={data.cover} alt="" widths={[420, 720, 1100, 1600]} sizes="(min-width: 960px) 52vw, 86vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            <Image src={data.card ?? data.cover} alt="" widths={[200, 420, 720, 1100]} sizes={data.featured ? '(min-width: 960px) 52vw, 86vw' : '(min-width: 960px) 260px, 100px'} loading={i === 0 ? 'eager' : 'lazy'} />
           </span>
           <span class="tag">Open case study</span>
         </a>

@@ -4,6 +4,7 @@ order: 5
 summary: A dashboard that reads TallyPrime and shows sales, customers, purchases and cash.
 status: For a clear view of business and cash flow
 cover: ../../assets/work/insights.webp
+card: ../../assets/work/insights-card.webp
 coverAlt: A dashboard with sales, gross margin, purchases and cash totals above a monthly chart. All figures are made up.
 coverNote: Made-up data.
 problem: TallyPrime holds the answers, but finding out who pays late or what you earn on sales means opening report after report.

@@ -13,6 +13,8 @@ npm run build    # output in dist/
 
 - A project with a case study: add a `.md` file to `src/content/work/`. Its file name becomes the URL.
   Copy an existing file for the fields; `order` sets the position. Images go in `src/assets/work/`.
+  `featured: true` gives it a large panel on the home page; without it, a compact row.
+  `card` is an optional 4:3 close-up, used on the home page and on phones in place of `cover`.
 - A smaller project: add a `.md` file to `src/content/college/`.
 - Contact details, services, process steps and skills: `src/data/site.ts`.
 

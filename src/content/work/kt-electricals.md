@@ -5,6 +5,7 @@ summary: An electrical supplier’s website where customers build a list of part
 status: In daily use
 live: https://www.ktelectricals.com/
 cover: ../../assets/work/kt-home.webp
+featured: true
 coverAlt: KT Electricals home page with a product search and a button to get a quote on WhatsApp.
 problem: Buyers of switchgear and cable usually need several parts at once, often by model code. Reading them out over the phone is slow, and easy to get wrong.
 built: I rebuilt the live site as code on Wix Headless, so it can be changed and extended like any other software.

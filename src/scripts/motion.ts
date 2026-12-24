@@ -55,6 +55,20 @@ if (!calm && fine) {
   }
 }
 
+// The floating WhatsApp button: only after the first screen, and never beside another one.
+const float = document.querySelector<HTMLElement>('[data-float]');
+if (float) {
+  const inView = new Set<Element>();
+  const show = () => float.classList.toggle('show', scrollY > innerHeight * 0.6 && inView.size === 0);
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? inView.add(e.target) : inView.delete(e.target);
+    show();
+  });
+  for (const el of document.querySelectorAll('.magnet, .foot')) watch.observe(el);
+  addEventListener('scroll', show, { passive: true });
+  show();
+}
+
 // The strip behind the back button only appears once the page has scrolled under it.
 const bar = document.querySelector<HTMLElement>('.backbar');
 if (bar) {

@@ -2,6 +2,7 @@
   color-scheme: light;
   --lilac: #cfc8e8; --mist: #dfdbee; --gray: #ededf0; --white: #fff;
   --ink: #17131f; --soft: #443e58; --violet: #4a25b5; --violet-d: #361a8a; --rule: #c5c0d8;
+  --deep: #24105f; --deeper: #190a45; --on-deep: #d9d2f7;
   --display: 'Unbounded Variable', 'Unbounded fallback', system-ui, sans-serif;
   --body: 'Figtree Variable', 'Figtree fallback', system-ui, sans-serif;
   --gutter-l: 36px; --gutter-r: 20px; --pad: 68px;
@@ -65,7 +66,8 @@ main:focus { outline: none; }
 
 /* Hero */
 .hero { display: grid; gap: 48px; padding-block: 32px 96px; }
-.who { font-weight: 700; color: var(--violet-d); margin-bottom: 18px; }
+.who { display: flex; align-items: center; gap: 14px; font-weight: 700; color: var(--violet-d); margin-bottom: 20px; }
+.who img { flex: none; width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 0 0 3px var(--white), 0 10px 22px -12px #2b1a6b99; }
 .intro { font-size: clamp(18px, 1.4vw + 13px, 22px); line-height: 1.5; color: var(--soft); max-width: 30em; margin-top: 26px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 34px; }
 .visual { display: flex; flex-direction: column; align-items: flex-start; gap: 72px; width: 100%; max-width: 560px; }
@@ -76,6 +78,7 @@ main:focus { outline: none; }
 .parties b { display: block; font-size: 16px; }
 .parties span { color: var(--soft); }
 .right { text-align: right; }
+.short { display: none; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 td { padding: 6px 0; border-top: 1px solid #e3e0ec; vertical-align: top; }
 td + td { text-align: right; white-space: nowrap; padding-left: 10px; }
@@ -91,6 +94,34 @@ tfoot td { border-top: 2px solid var(--ink); font-weight: 800; font-size: 18px; 
   .hero { grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); gap: 48px; padding-top: 48px; padding-bottom: 120px; }
   .hero-copy { padding-top: 32px; }
 }
+
+/* Phones: a tighter hero, so the invoice, the cable and the message are all on the first screen */
+@media (max-width: 759px) {
+  .hero { gap: 30px; padding-top: 16px; padding-bottom: 76px; }
+  .who { margin-bottom: 14px; }
+  .who img { width: 52px; height: 52px; }
+  h1 { font-size: clamp(25px, 7vw, 36px); }
+  .intro { margin-top: 14px; font-size: 17px; }
+  .actions { margin-top: 20px; }
+  .visual { flex-direction: row; gap: 30px; max-width: none; }
+  .visual .long, .visual tbody { display: none; }
+  .visual .short { display: inline; }
+  .visual table, .visual tfoot, .visual tfoot tr, .visual tfoot td { display: block; text-align: left; padding-left: 0; }
+  .visual .bill { flex: 1 1 0; width: auto; padding: 12px; }
+  .visual .chat { flex: 1.1 1 0; width: auto; align-self: flex-start; margin-top: 30px; }
+  .visual .tab { flex-wrap: wrap; column-gap: 8px; font-size: 12.5px; padding-bottom: 8px; }
+  .visual .chat .tab { padding: 10px 12px 8px; }
+  .visual .parties { padding-block: 8px; font-size: 13px; }
+  .visual .parties > div:first-child { display: none; }
+  .visual .parties .right { text-align: left; }
+  .visual .parties b { font-size: 14px; }
+  .visual tfoot td { border-top: 0; padding-top: 0; font-size: 17px; }
+  .visual tfoot td:first-child { border-top: 2px solid var(--ink); padding-top: 8px; font-size: 13px; }
+  .visual .bubble { margin: 8px; padding: 8px; font-size: 13px; }
+  .visual .pdf { flex-wrap: wrap; gap: 6px; padding: 8px; margin-bottom: 4px; }
+  .visual .time { font-size: 12px; }
+}
+@media (max-width: 479px) { .actions > .link { display: none; } }
 
 /* Selected work: each project is one panel, so its heading, image and words read as one thing */
 .cases { display: grid; gap: 32px; margin-top: 40px; }
@@ -112,6 +143,7 @@ tfoot td { border-top: 2px solid var(--ink); font-weight: 800; font-size: 18px; 
   .preview:hover img { transform: translate(calc(var(--mx) * -18px), calc(var(--my) * -14px)) scale(1.05); }
   .preview:hover .tag { opacity: 1; }
 }
+@media (max-width: 759px) { .case:not(.compact) .preview { margin-inline: -8px; } }
 @media (min-width: 760px) { .case { padding: 24px; } }
 @media (min-width: 960px) {
   .cases { gap: 48px; margin-top: 56px; }
@@ -120,6 +152,27 @@ tfoot td { border-top: 2px solid var(--ink); font-weight: 800; font-size: 18px; 
   .case-head { align-self: end; }
   .case-body { align-self: start; }
   .case .preview { align-self: center; }
+}
+
+/* Close-ups are drawn 4:3 */
+.preview.closeup .frame { aspect-ratio: 4 / 3; }
+.status.live::before, .chip.live::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #178a48; }
+.chip.live::before { background: #4ade80; }
+
+/* The last three projects are compact rows, so the first three lead */
+.case.compact { grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: 'shot head' 'body body'; grid-template-rows: auto auto; column-gap: 16px; align-content: start; }
+.case.compact .case-head, .case.compact .preview { align-self: center; }
+.case.compact h3 { font-size: clamp(20px, .6vw + 17px, 26px); }
+.case.compact .status { font-size: 12.5px; margin-bottom: 8px; }
+.case.compact .preview .frame { aspect-ratio: 4 / 3; border-radius: 10px; }
+.case.compact .preview:not(.closeup) img { object-position: left top; }
+.case.compact .tag { display: none; }
+.case.compact + .case.compact { margin-top: -16px; }
+@media (min-width: 960px) {
+  .case.compact { grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: 'shot head' 'shot body'; column-gap: 36px; padding: 22px; }
+  .case.compact .case-head { align-self: end; }
+  .case.compact .case-body { align-self: start; }
+  .case.compact + .case.compact { margin-top: -28px; }
 }
 
 /* Services: an editorial list, not cards */
@@ -178,18 +231,32 @@ tfoot td { border-top: 2px solid var(--ink); font-weight: 800; font-size: 18px; 
 .skills li:not(:last-child)::after { content: '/'; margin-inline: 12px; color: var(--violet); font-weight: 700; }
 @media (min-width: 960px) { .about { grid-template-columns: 5fr 6fr; column-gap: 72px; align-items: center; } }
 
-/* Contact */
-.contact { background: linear-gradient(180deg, var(--gray), var(--lilac)); }
+/* Contact: the one dark block, so the page ends on the thing to do */
+.contact { background: var(--deep); color: var(--white); }
 .contact h2 { max-width: 15em; }
-.contact .lead { margin-block: 20px 34px; color: var(--soft); }
+.contact .lead { margin-block: 20px 34px; color: var(--on-deep); }
+.contact .btn { background: var(--white); color: var(--violet-d); }
+.contact .btn:hover { background: var(--lilac); }
+.contact .link::after { background: var(--on-deep); }
+.contact :focus-visible, .foot :focus-visible { outline-color: var(--lilac); }
 .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px 32px; margin-top: 64px; }
-.ways div { border-top: 1px solid #9f97c2; padding-top: 12px; }
-.ways dt { font-size: 14px; font-weight: 700; color: var(--soft); }
+.ways div { border-top: 1px solid #ffffff3d; padding-top: 12px; }
+.ways dt { font-size: 14px; font-weight: 700; color: #b9aee8; }
 .ways dd { overflow-wrap: anywhere; }
 
-.foot { background: var(--lilac); padding-block: 26px 34px; font-size: 15px; }
-.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; border-top: 1px solid #9f97c2; padding-top: 18px; }
+.foot { background: var(--deeper); color: var(--on-deep); padding-block: 26px 34px; font-size: 15px; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; border-top: 1px solid #ffffff2b; padding-top: 18px; }
 .foot .link { margin-right: 18px; }
+.foot .link::after { background: var(--on-deep); }
+.cable .plug.on-dark { background: var(--lilac); }
+
+/* WhatsApp button that follows you down the page */
+.float { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 56px; height: 56px; border-radius: 99px; background: var(--violet); color: var(--white); font-weight: 700; text-decoration: none; border: 2px solid var(--white); box-shadow: 0 14px 28px -12px #17131f99; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity .2s, transform .25s var(--ease), visibility 0s .25s; }
+.float.show { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .25s var(--ease); }
+.float:hover { background: var(--violet-d); }
+.float span { display: none; }
+@media (min-width: 760px) { .float { right: 24px; bottom: 24px; padding: 0 22px 0 18px; } .float span { display: inline; } }
+@media print { .float { display: none; } }
 
 /* Case study */
 .backbar { position: sticky; top: 0; z-index: 4; padding: 8px var(--gutter-r) 8px max(var(--gutter-l), (100% - 1200px) / 2); border-bottom: 1px solid transparent; }

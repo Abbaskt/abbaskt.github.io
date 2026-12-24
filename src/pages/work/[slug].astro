@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import { site } from '../../data/site';
@@ -24,8 +24,10 @@ const jsonLd = {
   url: new URL(Astro.url.pathname, Astro.site).href,
   creator: { '@type': 'Person', name: site.name, url: new URL('/', Astro.site).href },
 };
+// Phones get the close-up, where a whole desktop screen would be too small to read.
+const closeup = data.card ? await getImage({ src: data.card, widths: [420, 720, 1100], format: 'webp' }) : null;
 ---
-<Base title={`${data.title} | ${site.name}`} description={data.summary} jsonLd={jsonLd}>
+<Base title={`${data.title} | ${site.name}`} description={data.summary} jsonLd={jsonLd} waMessage={data.enquiry}>
   <div class="backbar">
     <a class="back" href={`/#${id}`} data-back>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
@@ -38,12 +40,15 @@ const jsonLd = {
       <h1>{data.title}</h1>
       <p class="intro">{data.summary}</p>
       <p class="meta">
-        <span class="chip" data-start>{data.status}</span>
+        <span class:list={['chip', { live: data.status === 'In daily use' }]} data-start>{data.status}</span>
         {data.live && <a class="link strong" href={data.live}>Visit the live site</a>}
       </p>
       <figure class="study-cover">
         <span class="frame" style={`view-transition-name: cover-${id}`}>
-          <Image src={data.cover} alt={data.coverAlt} widths={[420, 720, 1100, 1600]} sizes="(min-width: 1360px) 1200px, 92vw" loading="eager" fetchpriority="high" />
+          <picture>
+            {closeup && <source media="(max-width: 759px)" srcset={closeup.srcSet.attribute} sizes="92vw" width={closeup.attributes.width} height={closeup.attributes.height} />}
+            <Image src={data.cover} alt={data.coverAlt} widths={[420, 720, 1100, 1600]} sizes="(min-width: 1360px) 1200px, 92vw" loading="eager" fetchpriority="high" />
+          </picture>
         </span>
         {data.coverNote && <figcaption>{data.coverNote}</figcaption>}
       </figure>
@@ -82,7 +87,7 @@ const jsonLd = {
     )}
   </article>
 
-  <section class="section contact" aria-labelledby="cta-title">
+  <section data-dark class="section contact" aria-labelledby="cta-title">
     <div class="wrap">
       <h2 id="cta-title" data-reveal>Want something like this?</h2>
       <p class="lead" data-reveal>Tell me how you do the job today.</p>

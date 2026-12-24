@@ -4,6 +4,8 @@ order: 2
 summary: Customer statements and invoices, sent from TallyPrime through Meta’s official API.
 status: In daily use
 cover: ../../assets/work/whatsapp.webp
+card: ../../assets/work/statement-card.webp
+featured: true
 coverAlt: A sample statement of account beside a WhatsApp message carrying it as a PDF.
 coverNote: Made-up data. The statement is the tool’s own output; the chat is an illustration.
 problem: Sending a statement or an invoice by hand means exporting a PDF, finding the number and attaching the file, one customer at a time. So it slips.
