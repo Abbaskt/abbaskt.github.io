@@ -1,6 +1,6 @@
 ---
 title: Republic Traders
-order: 2
+order: 4
 summary: A website for a wire rope and lifting solutions dealer in Bengaluru.
 status: In daily use
 live: https://www.republictraders.in/

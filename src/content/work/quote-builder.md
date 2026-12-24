@@ -1,6 +1,6 @@
 ---
 title: Quote Builder
-order: 5
+order: 1
 summary: An offline quotation tool built from the brands’ own pricelists.
 status: In daily use
 cover: ../../assets/work/quote.webp

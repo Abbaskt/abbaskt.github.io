@@ -1,6 +1,6 @@
 ---
 title: KT Electricals
-order: 1
+order: 3
 summary: An electrical supplier’s website where customers build a list of parts and send it on WhatsApp.
 status: In daily use
 live: https://www.ktelectricals.com/

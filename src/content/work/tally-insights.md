@@ -1,6 +1,6 @@
 ---
 title: Tally Insights
-order: 3
+order: 5
 summary: A dashboard that reads TallyPrime and shows sales, customers, purchases and cash.
 status: For a clear view of business and cash flow
 cover: ../../assets/work/insights.webp

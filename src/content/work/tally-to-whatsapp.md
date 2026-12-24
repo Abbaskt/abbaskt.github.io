@@ -1,6 +1,6 @@
 ---
 title: Tally to WhatsApp
-order: 4
+order: 2
 summary: Customer statements and invoices, sent from TallyPrime through Meta’s official API.
 status: In daily use
 cover: ../../assets/work/whatsapp.webp
