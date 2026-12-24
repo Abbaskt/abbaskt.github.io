@@ -13,7 +13,7 @@ type Point = { x: number; y: number };
 type Run = { paths: SVGPathElement[]; length: number; from: number; to: number; intro: boolean };
 
 const NS = 'http://www.w3.org/2000/svg';
-const LAYERS = [['#21104f', 9], ['#5a35c8', 6], ['#b9a8f2', 1.4]] as const;
+const LAYERS = [['var(--cable-edge)', 9], ['var(--cable)', 6], ['var(--cable-shine)', 1.4]] as const;
 
 export function startCable(calm: boolean) {
   const page = document.getElementById('page');
@@ -50,7 +50,7 @@ export function startCable(calm: boolean) {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', d);
       p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', colour);
+      p.style.stroke = colour;
       p.setAttribute('stroke-width', String(width));
       el.append(p);
       return p;
@@ -63,10 +63,10 @@ export function startCable(calm: boolean) {
   const curve = (a: Point, b: Point, c1: Point, c2: Point, intro = false) =>
     run(`M${a.x} ${a.y}C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}`, [a, c1, c2, b], intro);
 
-  const plug = (cx: number, cy: number, upright: boolean, dark = false) => {
+  const plug = (cx: number, cy: number, upright: boolean) => {
     const [w, h] = upright ? [14, 22] : [22, 14];
     const el = document.createElement('i');
-    el.className = dark ? 'plug on-dark' : 'plug';
+    el.className = 'plug';
     el.style.cssText = `width:${w}px;height:${h}px;transform:translate(${cx - w / 2}px,${cy - h / 2}px)`;
     host.append(el);
   };
@@ -148,7 +148,7 @@ export function startCable(calm: boolean) {
       const b = box(end);
       const z = { x: b.x - 8, y: b.y + b.h / 2 };
       curve(at, z, { x: at.x, y: z.y }, { x: at.x, y: z.y });
-      plug(z.x + 1, z.y, true, !!end.closest('[data-dark]'));
+      plug(z.x + 1, z.y, true);
     }
     draw();
   };
