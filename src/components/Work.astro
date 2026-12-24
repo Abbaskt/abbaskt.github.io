@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<section id="work" class="section wrap" data-lane="left" aria-labelledby="work-title">
+  <h2 id="work-title" data-reveal>Selected work</h2>
+  <ol class="cases">
+    {work.map(({ id, data }, i) => (
+      <li class="case">
+        <a class="preview" href={`/work/${id}/`} tabindex="-1" aria-hidden="true" data-reveal>
+          <span class="frame" style={`view-transition-name: cover-${id}`}>
+            <Image src={data.cover} alt="" widths={[420, 720, 1100, 1600]} sizes="(min-width: 960px) 62vw, 92vw" loading={i === 0 ? 'eager' : 'lazy'} />
+          </span>
+          <span class="tag">Open case study</span>
+        </a>
+        <div class="case-text" data-reveal>
+          <p class="status" data-node>{data.status}</p>
+          <h3><a href={`/work/${id}/`}>{data.title}</a></h3>
+          <p>{data.summary}</p>
+          <p class="more"><a class="link strong" href={`/work/${id}/`}>Read the case study<span class="sr"> for {data.title}</span></a></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

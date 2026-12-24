@@ -1,0 +1,14 @@
+---
+import { steps } from '../data/site';
+---
+<section id="process" class="section wrap" data-lane="left" aria-labelledby="process-title">
+  <h2 id="process-title" data-reveal>How I work</h2>
+  <ol class="steps">
+    {steps.map((step) => (
+      <li data-reveal>
+        <h3 data-node="stacked">{step.name}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

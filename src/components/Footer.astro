@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+---
+<footer class="foot">
+  <div class="wrap">
+    <p>© {new Date().getFullYear()} {site.name}, Bengaluru</p>
+    <p><a class="link" href={site.github}>GitHub</a> <a class="link" href={site.linkedin}>LinkedIn</a> <a class="link" href={`mailto:${site.email}`}>Email</a></p>
+  </div>
+</footer>

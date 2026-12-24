@@ -1,0 +1,38 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+import { site } from '../data/site';
+---
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="who">{site.role}</p>
+    <h1 id="hero-title">{site.headline}</h1>
+    <p class="intro">{site.intro}</p>
+    <div class="actions">
+      <WhatsAppButton />
+      <a class="link" href="#work">See the work</a>
+    </div>
+  </div>
+  <div class="visual" role="img" aria-label="A sample sales invoice in TallyPrime is sent to the customer as a WhatsApp message with the PDF attached.">
+    <div class="card bill" data-from>
+      <div class="tab"><span>TallyPrime</span><span>Sample invoice 104</span></div>
+      <div class="parties"><div><span>From</span><b>Your business</b></div><div class="right"><span>Bill to</span><b>Example Builders</b></div></div>
+      <table>
+        <tbody>
+          <tr><td>Copper wire, 4 coils</td><td>₹5,800.00</td></tr>
+          <tr><td>MCB 32 A, 12 nos</td><td>₹2,880.00</td></tr>
+          <tr><td>Switch boxes, 30 nos</td><td>₹1,050.00</td></tr>
+          <tr><td>GST 18%</td><td>₹1,751.40</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>₹11,481.40</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="card chat" data-to>
+      <div class="tab"><span>WhatsApp</span><span>Example Builders</span></div>
+      <div class="bubble">
+        <div class="pdf"><i>PDF</i>Invoice 104.pdf</div>
+        Dear Example Builders, here is your invoice 104 for <b>₹11,481.40</b>. Thank you for your business.
+        <div class="time">4:00 pm ✓✓</div>
+      </div>
+    </div>
+  </div>
+</section>

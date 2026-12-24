@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { internship } from '../data/site';
+
+const items = (await getCollection('college')).sort((a, b) => a.data.order - b.data.order);
+const featured = items.filter((i) => i.data.featured);
+const rest = items.filter((i) => !i.data.featured);
+---
+<section id="college" class="section wrap" data-lane="right" aria-labelledby="college-title">
+  <h2 id="college-title" data-reveal>From college</h2>
+  {featured.map(({ data }) => (
+    <article class="win" data-reveal>
+      <p class="rank"><strong>{data.featured!.big}</strong> <span>{data.featured!.small}</span></p>
+      <div>
+        <h3>{data.title}</h3>
+        <p>{data.summary}</p>
+        <p><a class="link strong" href={data.link}>{data.linkLabel}</a></p>
+        <div class="intern">
+          <h4>{internship.role}</h4>
+          <p>{internship.when}. {internship.text}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+  <ul class="minor">
+    {rest.map(({ data }) => (
+      <li data-reveal>
+        <h3>{data.title}</h3>
+        <p>
+          {data.summary}
+          {data.credit && <span class="credit">Built with <a class="link" href={data.credit.url}>{data.credit.name}</a></span>}
+        </p>
+        <a class="link strong" href={data.link}>{data.linkLabel}<span class="sr"> for {data.title}</span></a>
+      </li>
+    ))}
+  </ul>
+</section>

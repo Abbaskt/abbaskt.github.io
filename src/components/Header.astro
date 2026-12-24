@@ -1,0 +1,12 @@
+---
+import { nav, site, whatsapp } from '../data/site';
+---
+<header class="head wrap">
+  <a class="name" href="/">{site.name}</a>
+  <nav aria-label="Main">
+    <ul>
+      {nav.map((item) => <li><a class="link" href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+  <a class="link head-wa" href={whatsapp()}>WhatsApp me</a>
+</header>

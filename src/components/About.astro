@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/abbas.webp';
+import { skills } from '../data/site';
+---
+<section id="about" class="section wrap about" data-lane="left" aria-labelledby="about-title">
+  <div class="photo" data-reveal>
+    <Image src={photo} alt="Abbas Travadi, smiling, in a blue blazer." widths={[320, 520, 800, 1000]} sizes="(min-width: 960px) 420px, 80vw" />
+  </div>
+  <div>
+    <h2 id="about-title" data-reveal>About me</h2>
+    <p class="lead" data-reveal>I’m Abbas, a freelance developer in Bengaluru. I also work in my family’s electrical products business, so billing, stock, dealers and overdue payments are part of my own week.</p>
+    <p data-reveal>I use what I build, and I fix what gets in the way.</p>
+    <p data-reveal>B.E. in Computer Science and Engineering, SJB Institute of Technology, 2021.</p>
+    <h3 data-reveal>What I work with</h3>
+    <ul class="skills" data-reveal>{skills.map((s) => <li>{s}</li>)}</ul>
+  </div>
+</section>

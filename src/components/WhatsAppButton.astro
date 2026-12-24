@@ -1,0 +1,11 @@
+---
+import { whatsapp } from '../data/site';
+interface Props { message?: string; plug?: boolean }
+const { message, plug = false } = Astro.props;
+---
+<span class="magnet" data-plug={plug ? '' : undefined}>
+  <a class="btn" href={whatsapp(message)}>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path></svg>
+    Message me on WhatsApp
+  </a>
+</span>
